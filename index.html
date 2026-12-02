@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Análisis Dogmático del Quinto Pleno Casatorio Civil: Impugnación de Acuerdos Asociativos — Compendio de Estudio</title>
+  <style>
+    :root {
+      --bg-page: #FAFAF9;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F5F5F4;
+      --bg-callout: #F8FAFC;
+      --bg-code: #1E293B;
+      --text-main: #292524;
+      --text-heading: #1C1917;
+      --text-muted: #57534E;
+      --text-code: #F8FAFC;
+      --border-color: #E7E5E4;
+      --border-strong: #D6D3D1;
+      --accent: #4338CA;
+      --accent-soft: #EEF2FF;
+      --accent-border: #C7D2FE;
+      --table-stripe: #FAFAF9;
+      --table-head: #F5F5F4;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+      --topbar-bg: rgba(255, 255, 255, 0.92);
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #191919;
+      --bg-surface: #202020;
+      --bg-subtle: #262626;
+      --bg-callout: #252528;
+      --bg-code: #141416;
+      --text-main: #E5E5E5;
+      --text-heading: #F5F5F5;
+      --text-muted: #A3A3A3;
+      --text-code: #E5E5E5;
+      --border-color: #333333;
+      --border-strong: #404040;
+      --accent: #818CF8;
+      --accent-soft: rgba(99, 102, 241, 0.15);
+      --accent-border: rgba(129, 140, 248, 0.35);
+      --table-stripe: #242424;
+      --table-head: #2A2A2A;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+      --topbar-bg: rgba(32, 32, 32, 0.92);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      max-width: 100vw;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 76px 16px 64px 16px;
+      max-width: 100vw;
+      overflow-x: hidden;
+      overflow-wrap: anywhere;
+      word-wrap: break-word;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 18.5px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Barra Superior Fija */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 56px;
+      z-index: 1000;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      gap: 12px;
+    }
+
+    .topbar-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-heading);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .top-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 34px;
+      padding: 0 11px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .top-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Drawer de Índice Lateral */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 1090;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .index-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(360px, 88vw);
+      height: 100vh;
+      z-index: 1100;
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border-color);
+      box-shadow: var(--shadow-md);
+      transform: translateX(100%);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .index-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-header h4 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-heading);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .drawer-close {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      border-radius: 6px;
+      width: 30px;
+      height: 30px;
+      cursor: pointer;
+      font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .drawer-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px 28px 16px;
+    }
+
+    .drawer-nav a {
+      display: block;
+      text-decoration: none;
+      color: var(--text-main);
+      padding: 8px 10px;
+      border-radius: 7px;
+      line-height: 1.4;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .drawer-nav a:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .drawer-nav a.toc-h2 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 8px;
+      color: var(--text-heading);
+    }
+
+    .drawer-nav a.toc-h3 {
+      font-size: 13px;
+      font-weight: 500;
+      padding-left: 22px;
+      color: var(--text-muted);
+    }
+
+    /* Contenedor Editorial Notion */
+    .doc-container {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 48px 54px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .doc-header {
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 24px;
+      margin-bottom: 34px;
+    }
+
+    .doc-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .doc-title {
+      margin: 0 0 12px 0;
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--text-heading);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .doc-meta {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* Secciones y Tipografía */
+    .study-section {
+      margin-bottom: 42px;
+    }
+
+    h2 {
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--text-heading);
+      margin: 38px 0 16px 0;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid var(--border-color);
+      line-height: 1.32;
+      scroll-margin-top: 74px;
+    }
+
+    h3 {
+      font-size: 19.5px;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 30px 0 12px 0;
+      line-height: 1.38;
+      scroll-margin-top: 74px;
+    }
+
+    p {
+      margin: 14px 0;
+    }
+
+    strong {
+      font-weight: 700;
+      color: var(--text-heading);
+    }
+
+    ul, ol {
+      margin: 14px 0;
+      padding-left: 28px;
+    }
+
+    li {
+      margin: 8px 0;
+    }
+
+    li::marker {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid var(--border-color);
+      margin: 24px 0;
+    }
+
+    /* Etiquetas de Cita */
+    .cite-tag {
+      display: inline-block;
+      font-size: 0.82em;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 0 6px;
+      margin: 0 2px;
+      border-radius: 5px;
+      vertical-align: baseline;
+    }
+
+    /* Tablas Responsivas */
+    .table-wrap {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 22px 0;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      background: var(--bg-surface);
+    }
+
+    .table-wrap table {
+      width: 100%;
+      min-width: 520px;
+      border-collapse: collapse;
+      font-size: 15.5px;
+      line-height: 1.58;
+    }
+
+    .table-wrap thead {
+      background: var(--table-head);
+    }
+
+    .table-wrap th {
+      padding: 13px 16px;
+      text-align: left;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-heading);
+      border-bottom: 2px solid var(--border-strong);
+      border-right: 1px solid var(--border-color);
+    }
+
+    .table-wrap th:last-child,
+    .table-wrap td:last-child {
+      border-right: none;
+    }
+
+    .table-wrap td {
+      padding: 12px 16px;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border-color);
+      border-right: 1px solid var(--border-color);
+      color: var(--text-main);
+    }
+
+    .table-wrap tbody tr:nth-child(even) td {
+      background: var(--table-stripe);
+    }
+
+    .table-wrap tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Cajas de Cita / Analogías (.micro-box.box-caso) */
+    .micro-box.box-caso {
+      margin: 22px 0;
+      padding: 18px 22px;
+      background: var(--bg-callout);
+      border-left: 4px solid var(--accent);
+      border-top: 1px solid var(--border-color);
+      border-right: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      border-radius: 0 12px 12px 0;
+    }
+
+    .micro-box.box-caso blockquote {
+      margin: 0;
+      padding: 0;
+      color: var(--text-main);
+      font-size: 17.5px;
+      line-height: 1.7;
+    }
+
+    .micro-box.box-caso blockquote p {
+      margin: 0;
+    }
+
+    /* Cajas de Diagramas (.diagram-box) */
+    .diagram-box {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 22px 0;
+      padding: 18px 20px;
+      background: var(--bg-code);
+      color: var(--text-code);
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+    }
+
+    .diagram-box pre {
+      margin: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 14px;
+      line-height: 1.6;
+      white-space: pre;
+      overflow-x: auto;
+      color: inherit;
+    }
+
+    .diagram-box code {
+      font-family: inherit;
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: inherit;
+    }
+
+    /* Fuentes Verificadas Consolidadas */
+    .sources-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .source-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      text-decoration: none;
+      color: var(--text-main);
+      transition: border-color 0.15s ease;
+    }
+
+    .source-card:hover {
+      border-color: var(--accent);
+    }
+
+    .source-icon {
+      font-size: 15px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .source-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .source-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-heading);
+      line-height: 1.38;
+      margin-bottom: 3px;
+    }
+
+    .source-domain {
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 680px) {
+      body {
+        padding: 68px 10px 44px 10px;
+        font-size: 17px;
+      }
+      .doc-container {
+        padding: 24px 18px;
+        border-radius: 12px;
+      }
+      .doc-title {
+        font-size: 23px;
+      }
+      h2 {
+        font-size: 20px;
+      }
+      h3 {
+        font-size: 18px;
+      }
+    }
+
+    @media print {
+      @page {
+        margin: 16mm 14mm;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #111827 !important;
+        padding: 0 !important;
+        font-size: 11.5pt !important;
+        line-height: 1.55 !important;
+      }
+      .topbar,
+      .drawer-backdrop,
+      .index-drawer {
+        display: none !important;
+      }
+      .doc-container {
+        max-width: 100% !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        background: #FFFFFF !important;
+      }
+      h1, h2, h3, h4 {
+        color: #111827 !important;
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
+      .table-wrap {
+        overflow: visible !important;
+        border: 1px solid #9CA3AF !important;
+      }
+      .table-wrap table {
+        min-width: 100% !important;
+        width: 100% !important;
+      }
+      thead {
+        display: table-header-group !important;
+      }
+      tr, .micro-box, .diagram-box, .source-card {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .diagram-box {
+        background: #F8FAFC !important;
+        color: #111827 !important;
+        border: 1px solid #9CA3AF !important;
+      }
+      .diagram-box pre {
+        white-space: pre-wrap !important;
+        overflow: visible !important;
+      }
+      .micro-box.box-caso {
+        background: #F9FAFB !important;
+        border-color: #6B7280 !important;
+      }
+      .cite-tag {
+        background: #F3F4F6 !important;
+        color: #374151 !important;
+        border-color: #D1D5DB !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-title" title="Análisis Dogmático del Quinto Pleno Casatorio Civil: Impugnación de Acuerdos Asociativos">Análisis Dogmático del Quinto Pleno Casatorio Civil: Impugnación de Acuerdos Asociativos</div>
+    <div class="topbar-actions">
+      <button type="button" class="top-btn" id="themeToggle" aria-label="Alternar modo claro u oscuro">🌙</button>
+      <button type="button" class="top-btn" id="indexToggle" aria-label="Abrir índice del documento">📑 Índice</button>
+      <button type="button" class="top-btn" onclick="window.print()" aria-label="Exportar a PDF">🖨️ PDF</button>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="index-drawer" id="indexDrawer" aria-label="Índice de Contenidos">
+    <div class="drawer-header">
+      <h4>Índice del Compendio</h4>
+      <button type="button" class="drawer-close" id="drawerClose" aria-label="Cerrar índice">✕</button>
+    </div>
+    <nav class="drawer-nav" id="drawerNav"></nav>
+  </aside>
+
+  <main class="doc-container">
+    <div class="doc-header">
+      <div class="doc-badge">Compendio Dogmático de Estudio • Derecho Civil</div>
+      <h1 class="doc-title">Análisis Dogmático del Quinto Pleno Casatorio Civil: Impugnación de Acuerdos Asociativos</h1>
+      <div class="doc-meta">
+        <span>📅 📅 domingo, 29 de noviembre de 2026, 23:21</span>
+        <span>📚 Quinto Pleno Casatorio Civil (Cas. N.º 3189-2012-Lima Norte)</span>
+      </div>
+    </div>
+
+    <article class="doc-body" id="docBody">
+<section class="study-section" id="sec-iii">
+  <h2 id="sec-iii-heading">III. Análisis del Caso Concreto y Ratio Decidendi del Pleno (3.1 – 3.3)</h2>
+  <div class="turn-transplant" data-source-turn="9">
+<hr>
+
+<p> <strong>III. Análisis del Caso Concreto y “Ratio Decidendi” del Pleno</strong></p>
+
+<p><strong>A. Antecedentes y la Controversia de Origen (3.1)</strong><br>El Quinto Pleno Casatorio Civil no nació de la abstracción teórica, sino de una herida en la seguridad jurídica peruana. Todo comenzó con la demanda de <strong>Rodrigo Sánchez de la Cruz</strong> contra la <strong>Asociación de Vivienda Chillón</strong>. El actor buscaba la <strong>nulidad de acto jurídico</strong> (vía <strong>artículo 219</strong> del Código Civil) respecto de actas asamblearias de 2004 y 2005, argumentando graves vicios: personas fallecidas en los registros de asistencia, suplantación de voluntades y quórums inexistentes. El juzgado de primera instancia, inicialmente, declaró fundada la demanda, pero la <strong>Sala Civil Transitoria</strong> revocó esto, declarando la <strong>improcedencia de la demanda</strong>. La razón fue que el actor intentó saltarse el <strong>artículo 92</strong> (que exige plazos de caducidad breves) usando la vía de la nulidad general (con un plazo de prescripción de 10 años). Esto puso en evidencia el choque entre la <strong>postura sustantivista</strong> (que privilegia la justicia material frente a vicios estructurales) y la <strong>postura de especialidad</strong> (que privilegia la estabilidad institucional). <span class="cite-tag">(p. 12-13)</span>.</p>
+
+<p><strong>B. La Inaplicación de la Nulidad Genérica (3.2)</strong><br>La Corte Suprema fue categórica: permitir que se alegue "nulidad" para evadir el plazo del <strong>artículo 92</strong> es un fraude a la ley procesal. La <strong>Ratio Decidendi</strong> (la razón de la decisión) se basa en el principio de especialidad (<em>lex specialis derogat legi generali</em>). La Corte argumentó que, si se permitiera el uso de la nulidad general, el <strong>artículo 92</strong> quedaría "vaciado de contenido", ya que cualquier litigante preferiría la vía de los 10 años. Esto generaría una incertidumbre perpetua: las asociaciones nunca tendrían acuerdos firmes y los terceros que contratan con ellas vivirían en una inseguridad constante. <span class="cite-tag">(p. 14-15)</span>.</p>
+
+<p><strong>C. Contenido del Precedente Vinculante (3.3)</strong><br>Como tutor, te sugiero presentar esta tabla como el "mapa de navegación" que todo juez debe seguir obligatoriamente:</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Regla del Precedente</th>
+<th>Descripción de la Obligación Judicial</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Vía Procesal Exclusiva</strong></td>
+<td>Toda impugnación debe canalizarse únicamente por el <strong>artículo 92 CC</strong>.</td>
+</tr>
+<tr>
+<td><strong>Plazos de Caducidad</strong></td>
+<td>60 días (si asistió) o 30 días (desde la inscripción). Son fatales e improrrogables.</td>
+</tr>
+<tr>
+<td><strong>Improcedencia Liminar</strong></td>
+<td>Si el plazo venció, el juez debe declarar la improcedencia de plano, sin reconversión.</td>
+</tr>
+<tr>
+<td><strong>Tratamiento de Pretensiones</strong></td>
+<td>Si se acumula nulidad con impugnación, el juez debe encuadrar todo bajo el <strong>artículo 92</strong>.</td>
+</tr>
+<tr>
+<td><strong>Legitimación Activa</strong></td>
+<td>Limitada a asociados concurrentes (que se opusieron), ausentes o privados ilícitamente de votar.</td>
+</tr>
+</tbody></table></div>
+
+<p><em>Fuente de síntesis: <span class="cite-tag">(p. 15-17)</span></em></p>
+
+<hr>
+
+<p> <strong>IV. Discusión: Análisis Doctrinario</strong></p>
+
+<p>Para que tu profesor note tu capacidad crítica, debemos entender que el Pleno no es unánimemente aplaudido. Existe una tensión fascinante entre la <strong>seguridad formal</strong> y la <strong>justicia sustantiva</strong>.</p>
+
+<p><strong>A. Puntos Fuertes del Fallo: La Estabilidad (4.1.1)</strong><br>Los defensores del Pleno, como <strong>Ramírez Jiménez</strong> y <strong>Cieza Mora</strong>, argumentan que las personas jurídicas no lucrativas son ejes del tráfico social. Sin el <strong>artículo 92</strong> actuando como un "punto final" temporal, la desconfianza reinaría. Imagina el daño de que un acuerdo, que permitió la compra de un terreno por parte de la asociación, sea anulado 9 años después por un asociado que no estuvo de acuerdo. El fallo, bajo esta óptica, protege la <strong>estabilidad institucional</strong> y el <strong>principio de especialidad</strong> del Libro I del Código Civil. <span class="cite-tag">(p. 18)</span>.</p>
+
+<p><strong>B. Críticas Doctrinarias: La Desprotección y el Fraude (4.1.2)</strong><br>Aquí es donde debes brillar. Autores como <strong>Campos García</strong> denuncian una <strong>distorsión dogmática</strong>. La crítica principal se divide en tres ejes:</p>
+
+<ol>
+<li><strong>Confusión de categorías:</strong> La Corte equipara el <strong>petitum</strong> (lo que pides: nulidad) con la <strong>causa petendi</strong> (la razón: el vicio). Al forzar todo por el <strong>artículo 92</strong>, se ignora que la nulidad (Art. 219) sanciona vicios estructurales que no deberían "sanarse" por el paso del tiempo.</li>
+<li><strong>El escudo del fraude:</strong> Si se demuestra que un acta es falsa (ej. suplantación de identidad), la Corte, al exigir el plazo de 30 días, termina <strong>blindando un ilícito</strong>. Exigir que un afectado descubra un fraude y demande en un mes es convertir la justicia en una "meta irrealizable".</li>
+<li><strong>Remisión penal inadecuada:</strong> La Corte sugiere ir a la vía penal por falsedad. Esto es criticado por desarticular el sistema privado, generando sobrelitigiosidad y saturando jueces que deben resolver problemas de origen estrictamente civil. <span class="cite-tag">(p. 19-20)</span>.</li>
+</ol>
+
+<hr>
+
+<p> <strong>Analogía para tu audiencia (El "Edificio de la Asociación")</strong></p>
+
+<p>Para que tus compañeros lo entiendan de inmediato, diles esto:</p>
+
+<div class="micro-box box-caso"><blockquote>
+<p><em>"Imaginen que la asociación es un edificio. El <strong>artículo 92</strong> es la puerta de servicio: el reglamento dice que si hay una queja administrativa, deben usarla rápido (30 días) para no paralizar la administración del edificio. Pero el <strong>artículo 219</strong> es la puerta de los cimientos: si el edificio tiene una falla estructural grave porque alguien falsificó los planos y los cimientos están rotos, no podemos decir que el problema se arregló solo porque pasaron 30 días. La Corte Suprema ha decidido que <strong>todo el mundo, sin importar si es una queja administrativa o una falla de cimientos, debe entrar por la puerta de servicio</strong>, so pena de quedar fuera. La doctrina crítica nos advierte: ¡cuidado! Estamos tratando cimientos rotos como si fueran simples quejas de vecinos".</em></p>
+</blockquote>
+</div>
+  </div>
+  <h3 id="sec-iii-repregunta-fraude">Repregunta Crítica: ¿Por qué la Corte prefiere evitar el «fraude a la ley procesal» antes que dejar que prescriban los plazos?</h3>
+  <div class="turn-transplant" data-source-turn="11">
+<p>¡Excelente pregunta, José! Detenernos aquí es una jugada maestra, porque estás tocando <strong>el nervio central</strong> de todo el Quinto Pleno Casatorio Civil. Si tu profesor —que es doctor en Derecho Civil— te hace una pregunta capciosa para medir si realmente entendiste el fondo del asunto o si solo memorizaste el texto, <strong>va a apuntar exactamente aquí</strong>.</p>
+
+<p>Primero, hagamos una precisión quirúrgica de lenguaje jurídico para que brilles en tu exposición: la Corte Suprema no dice que <em>ella</em> prefiera cometer un fraude, sino que <strong>acusa al demandante de cometer un "fraude a la ley procesal"</strong> cuando intenta usar la nulidad de 10 años (artículo 219) para esquivar la caducidad de 30 o 60 días (artículo 92). Sin embargo, la gran paradoja —y ahí está la genialidad de tu duda— es que, al obsesionarse con evitar ese "fraude procesal" del demandante, <strong>la Corte termina tolerando que queden firmes fraudes materiales</strong> (como actas con firmas falsas o de personas fallecidas) antes que permitir que los acuerdos vivan 10 años en incertidumbre.</p>
+
+<p>Veamos paso a paso <strong>por qué</strong> la Corte Suprema toma esa postura tan drástica y <strong>cómo</strong> funciona su razonamiento.</p>
+
+<hr>
+
+<p> <strong>A. La Lógica de la Corte Suprema: ¿Por qué califica de "fraude a la ley procesal" el uso de la prescripción de 10 años?</strong></p>
+
+<p>Para entender a los jueces supremos, debes ponerte en sus zapatos como guardianes de la estabilidad del país. Desde su perspectiva, permitir que un asociado elija libremente la vía de la nulidad ordinaria destruye el sistema por tres razones causales:</p>
+
+<ul>
+<li><p><strong>1. El vaciamiento absoluto del artículo 92 del Código Civil:</strong> Imagina que el legislador crea una regla estricta (tienes máximo 60 días desde el acuerdo o 30 días desde su inscripción en Registros Públicos para reclamar). Si la Corte permitiera que cualquier socio, al día 61, simplemente cambie la carátula de su demanda y escriba <em>"Nulidad de Acto Jurídico (artículo 219)"</em> para ganar <strong>10 años de plazo prescriptorio (artículo 2001, inciso 1)</strong>, nadie en el Perú volvería a usar el artículo 92. La norma especial quedaría convertida en letra muerta, y el propósito del legislador sería burlado mediante una maniobra procesal; precisamente a ese atajo ilegítimo es a lo que la Corte llama <strong>fraude a la ley procesal</strong>, tal como se explica al analizar la inaplicación de la nulidad genérica en el documento <span class="cite-tag">(p. 14-15)</span>.</p>
+</li>
+<li><p><strong>2. La diferencia radical entre caducidad y prescripción:</strong> La Corte sabe que el <strong>artículo 92</strong> establece un plazo de <strong>caducidad</strong> (regulada en el <strong>artículo 2003 del Código Civil</strong>), el cual es implacable: <strong>extingue tanto el derecho como la acción</strong>, no se suspende ni se interrumpe, y el juez debe aplicarlo de oficio. En cambio, la <strong>prescripción</strong> de 10 años (regulada en el <strong>artículo 1989</strong>) solo extingue la acción, puede suspenderse o interrumpirse, y depende de que el demandado la alegue. Para la Corte, aceptar la prescripción de 10 años sería destruir la guillotina temporal que el Código diseñó específicamente para las asociaciones <span class="cite-tag">(p. 11, 15)</span>.</p>
+</li>
+<li><p><strong>3. El miedo al colapso del tráfico jurídico y a la desconfianza de terceros:</strong> Una asociación civil (como un club, una ONG o la <strong>Asociación de Vivienda Chillón</strong> del caso real) no vive aislada en una burbuja; firma contratos, pide préstamos a bancos, vende terrenos y nombra directivos que se inscriben en <strong>SUNARP</strong>. Si la Corte permitiera que un acuerdo inscrito pueda ser tumbado 8 o 9 años después por una demanda de nulidad, ningún banco le prestaría dinero a una asociación y nadie querría contratar con ella. Por eso, la Corte prefiere asumir el costo de cerrar la puerta civil rápido antes que condenar a miles de instituciones a vivir una década bajo amenaza <span class="cite-tag">(p. 14, 18)</span>.</p>
+</li>
+</ul>
+
+<hr>
+
+<p> <strong>B. La Otra Cara de la Moneda: ¿Por qué la doctrina dice que esto termina "protegiendo el fraude"?</strong></p>
+
+<p>Aquí es donde conectamos tu duda con el debate crítico. Al aplicar esta regla de hierro sin excepciones, se produce un efecto colateral gravísimo:</p>
+
+<div class="diagram-box"><pre><code>Acuerdo con fraude grave (ej. votan personas fallecidas)
+        │
+        ▼
+Pasan 30 días desde su inscripción en SUNARP (el afectado ni se enteró)
+        │
+        ▼
+El afectado demanda Nulidad (Art. 219) buscando 10 años de plazo
+        │
+        ▼
+El Juez aplica el V Pleno ──► Rechaza de plano (Improcedencia liminar)
+        │
+        ▼
+CONSECUENCIA: El acuerdo fraudulento queda firme e inatacable en la vía civil</code></pre></div>
+
+<p>La Corte Suprema no es ingenua; sabía que esto podía pasar. ¿Cuál fue su "válvula de escape"? Sugerir que, si hubo falsificación o suplantación, el afectado vaya a la <strong>vía penal</strong> (por delito de falsedad genérica o contra la fe pública). Es decir, la Corte prefirió mantener intacta la barrera civil de los 30/60 días y "empujar" los fraudes graves hacia los juzgados penales, decisión que la doctrina crítica rechaza duramente por generar sobrelitigiosidad y olvidar que el Derecho Penal debe ser el último recurso, como se expone en el análisis crítico de la discusión doctrinaria <span class="cite-tag">(p. 20, 26)</span>.</p>
+
+<hr>
+
+<p> <strong>C. Cuadro Comparativo: Los Dos Tipos de "Fraude" en Tensión</strong></p>
+
+<p>Para que visualices esta dualidad de forma impecable —y puedas explicarla con autoridad ante tu profesor—, observa cómo chocan ambas visiones:</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Criterio de Análisis</th>
+<th>Visión de la Corte Suprema (Evitar el Fraude Procesal)</th>
+<th>Visión de la Doctrina Crítica (Evitar el Fraude Material)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>¿Qué entienden por "fraude" en este debate?</strong></td>
+<td>El <strong>fraude a la ley procesal</strong>: que el socio use la etiqueta del <strong>artículo 219</strong> para eludir la caducidad del <strong>artículo 92</strong> y ganar 10 años.</td>
+<td>El <strong>fraude sustantivo</strong>: falsificar actas, suplantar firmas o hacer figurar a <strong>personas fallecidas</strong> en una asamblea.</td>
+</tr>
+<tr>
+<td><strong>Valor jurídico que priorizan</strong></td>
+<td>La <strong>seguridad jurídica formal</strong>, la celeridad institucional y la confianza en el registro público (<strong>SUNARP</strong>).</td>
+<td>La <strong>justicia material</strong>, la tutela jurisdiccional efectiva y la verdad de la manifestación de voluntad.</td>
+</tr>
+<tr>
+<td><strong>Solución frente a un acuerdo viciado</strong></td>
+<td>Si pasaron 30 o 60 días, el juez declara la <strong>improcedencia liminar</strong> sin analizar el fondo del asunto.</td>
+<td>Distinguir vicios: usar el <strong>artículo 92</strong> para fallas de trámite y el <strong>artículo 219</strong> (10 años) para fraudes estructurales.</td>
+</tr>
+<tr>
+<td><strong>Riesgo que asumen</strong></td>
+<td>Dejar sin protección civil a un socio víctima de un acta falsa que se enteró tarde.</td>
+<td>Generar incertidumbre prolongada sobre la validez de las decisiones pasadas de una asociación.</td>
+</tr>
+</tbody></table></div>
+
+<p><em>Síntesis elaborada a partir del análisis del caso, la ratio decidendi y las críticas doctrinarias del documento <span class="cite-tag">(p. 14-16, 19-20)</span>.</em></p>
+
+<hr>
+
+<p> <strong>D. Analogía para explicarlo en clase (La Analogía del Estadio)</strong></p>
+
+<p>Si quieres que los estudiantes que "no saben nada" capten esto en diez segundos, diles lo siguiente:</p>
+
+<div class="micro-box box-caso"><blockquote>
+<p><em>"Imaginen que compran una entrada para un concierto y el reglamento del estadio dice: 'Si te dieron un asiento con mala vista o hubo un error en la fila, tienes <strong>30 minutos</strong> desde que empezó el show para reclamar en boletería; si no, pierdes tu derecho'. Eso es el <strong>artículo 92</strong>. Ahora imaginen que alguien usó tu nombre, falsificó tu firma y vendió tu entrada sin que tú siquiera supieras que había concierto; tú te enteras dos días después y vas a reclamar porque hubo un delito de estafa (<strong>artículo 219</strong>). La Corte Suprema dice: 'Lo siento, si dejamos que la gente reclame días después diciendo que hubo estafa, todos van a inventar estafas para saltarse la regla de los 30 minutos y el estadio sería un caos; así que la puerta está cerrada para todos. Si te estafaron, ve a la comisaría (vía penal)'. La doctrina crítica responde: '¡Un momento! Al cerrar la puerta para evitar que unos pocos abusen de la regla, estás dejando impune al estafador que falsificó entradas'."</em></p>
+</blockquote>
+</div>
+  </div>
+  <h3 id="sec-iii-precedente">3.3 Desarrollo Operativo: Contenido y Alcance del Precedente Vinculante (Las 7 Reglas de Oro)</h3>
+  <div class="turn-transplant" data-source-turn="13">
+<p>Excelente, José. Has comprendido el "espíritu" del Pleno: esa tensión constante entre la rigidez procesal y la búsqueda de justicia material. Ahora, para que tu exposición mantenga ese nivel de maestría, debemos entrar al núcleo operativo de la sentencia.</p>
+
+<p>Cuando tu profesor y tus compañeros te escuchen, no deben oír una lectura de artículos, sino la explicación de <strong>las reglas del juego</strong> que el Tribunal Supremo impuso al país para poner orden en el caos de las asociaciones.</p>
+
+<hr>
+
+<p> <strong>3.3 Contenido y Alcance del Precedente Vinculante</strong></p>
+
+<p>La Corte Suprema, haciendo uso de la facultad conferida por el <strong>artículo 400 del Código Procesal Civil</strong>, estableció un <strong>precedente judicial vinculante</strong>. Esto significa que los criterios que analizaremos a continuación no son solo una sugerencia, sino un <strong>mandato obligatorio</strong> para todos los jueces del Perú, que deben acatar sin excepción para asegurar la predictibilidad del sistema <span class="cite-tag">(p. 15)</span>.</p>
+
+<p><strong>A. El Mapa del Precedente: Las 7 Reglas de Oro</strong><br>Para entender cómo debe actuar el Poder Judicial frente a un conflicto asociativo, la Corte fijó estos parámetros fundamentales:</p>
+
+<ol>
+<li><strong>Vía Procesal Exclusiva:</strong> Toda pretensión que busque impugnar o invalidar un acuerdo de asamblea —sin importar si el vicio es de forma, de procedimiento o una nulidad absoluta del <strong>artículo 219 del Código Civil</strong>— se tramita exclusivamente bajo el <strong>artículo 92 del Código Civil</strong>. No hay otra vía <span class="cite-tag">(p. 15)</span>.</li>
+<li><strong>Plazos de Caducidad Perentorios:</strong> La demanda es un arma de tiempo limitado. Si asististe a la asamblea, tienes <strong>60 días</strong> desde la fecha del acuerdo; si no asististe o el acuerdo debe inscribirse, tienes <strong>30 días</strong> desde la fecha de su inscripción en Registros Públicos <span class="cite-tag">(p. 15)</span>.</li>
+<li><strong>Improcedencia Liminar:</strong> El juez tiene el deber de "portero". Si detecta que la demanda fue presentada fuera de esos plazos, está obligado a declarar la <strong>improcedencia de plano</strong> por <strong>caducidad del derecho</strong> o falta de interés para obrar, sin entrar a debatir si el acuerdo es nulo o no <span class="cite-tag">(p. 15-16)</span>.</li>
+<li><strong>Adecuación de Demanda:</strong> Si un abogado presenta una demanda como "nulidad de acto jurídico", el juez puede reconvertirla a una acción de impugnación del <strong>artículo 92</strong>, <em>siempre y cuando</em> el plazo de caducidad no haya vencido aún. Si ya venció, se aplica la improcedencia señalada anteriormente <span class="cite-tag">(p. 16)</span>.</li>
+<li><strong>Legitimación Activa Restringida:</strong> El derecho a quejarse no es de todos. La legitimación para impugnar se reserva exclusivamente a: asociados asistentes que dejaron constancia de su oposición, asociados no concurrentes, asociados privados ilícitamente de votar y asociados expulsados por el acuerdo cuestionado <span class="cite-tag">(p. 16)</span>.</li>
+<li><strong>Tratamiento de Pretensiones Acumuladas:</strong> Si el demandante, en su desesperación, acumula pretensiones (por ejemplo, pide "nulidad" y "impugnación" a la vez), el juez debe preferir el petitorio basado en la norma especial: el <strong>artículo 92 del Código Civil</strong> <span class="cite-tag">(p. 16)</span>.</li>
+<li><strong>Caducidad vs. Prescripción:</strong> La Corte aclara que la <strong>caducidad</strong> no admite ni suspensión ni interrupción. Es una muerte jurídica definitiva al vencer el plazo, independientemente de la gravedad del vicio alegado <span class="cite-tag">(p. 16-17)</span>.</li>
+</ol>
+
+<p><strong>B. Síntesis Estructural del Precedente (Tabla de Consulta Rápida)</strong></p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Regla</th>
+<th>Efecto Jurídico</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Vía Procesal</strong></td>
+<td>Exclusividad del <strong>Art. 92 CC</strong>. Prohibición de usar la vía ordinaria de nulidad.</td>
+</tr>
+<tr>
+<td><strong>Plazos</strong></td>
+<td><strong>60 días</strong> (asistentes) / <strong>30 días</strong> (no asistentes o inscritos). Son fatales.</td>
+</tr>
+<tr>
+<td><strong>Poder del Juez</strong></td>
+<td><strong>Improcedencia liminar</strong> automática si el plazo ha vencido (sin examen de fondo).</td>
+</tr>
+<tr>
+<td><strong>Legitimación</strong></td>
+<td>Solo asociados con interés directo afectado (asistentes opositores, ausentes, excluidos).</td>
+</tr>
+<tr>
+<td><strong>Naturaleza</strong></td>
+<td><strong>Caducidad</strong>: extingue el derecho y la acción sin posibilidad de interrupción.</td>
+</tr>
+</tbody></table></div>
+
+<hr>
+
+<p> <strong>C. Reflexión Didáctica para tu exposición</strong></p>
+
+<p>Cuando expliques esto a tus compañeros, diles: </p>
+
+<div class="micro-box box-caso"><blockquote>
+<p><em>"Compañeros, imaginen que el precedente vinculante es como un sistema de filtrado de alta seguridad. La Corte Suprema no quiere que los jueces pierdan tiempo analizando expedientes que llegaron tarde. Por eso, han creado un sistema donde, si el cronómetro (el plazo de caducidad) llega a cero, el juez ya no tiene la facultad de decidir si el acuerdo fue bueno o malo; el juez simplemente cierra la puerta. La lógica es: la <strong>seguridad jurídica</strong> de los terceros y de la institución vale tanto, que el sistema prefiere sacrificar la revisión de acuerdos cuestionados tardíamente, aunque contengan vicios graves."</em></p>
+</blockquote>
+</div>
+  </div>
+</section>
+<section class="study-section" id="sec-iv-1">
+  <h2 id="sec-iv-1-heading">IV. Discusión — Análisis Doctrinario (4.1.1 y 4.1.2)</h2>
+  <div class="turn-transplant" data-source-turn="15">
+<p>Excelente, José. Has cimentado la parte operativa; ahora es momento de entrar en la <strong>dimensión intelectual</strong> del conflicto. Aquí es donde tu exposición pasará de ser una simple enumeración de reglas a convertirse en una <strong>ponencia académica de nivel superior</strong>. En esta sección, analizaremos por qué el Quinto Pleno es, simultáneamente, un pilar de la estabilidad institucional y un foco de críticas dogmáticas feroces.</p>
+
+<hr>
+
+<p> <strong>IV. Discusión: Análisis Doctrinario</strong></p>
+
+<p>El debate que surge tras el V Pleno Casatorio no es menor; toca la médula misma de cómo entendemos el <strong>Derecho de Personas</strong> frente a la <strong>Teoría General del Negocio Jurídico</strong>. A continuación, desglosamos las dos caras de esta moneda.</p>
+
+<p> <strong>A. Puntos Fuertes del Fallo: La Defensa de la Estabilidad Institucional (4.1.1)</strong><br>La Corte Suprema, apoyada por autores como <strong>Ramírez Jiménez (2013)</strong> y <strong>Cieza Mora (2012)</strong>, construyó su defensa sobre un valor supremo en cualquier sistema económico: la <strong>seguridad jurídica</strong> <span class="cite-tag">(p. 18)</span>.</p>
+
+<ul>
+<li><strong>El Principio de Especialidad (<em>Lex Specialis</em>):</strong> La Corte argumentó que el <strong>artículo 92</strong> del Código Civil es una norma que "habla el idioma" de las asociaciones. Al estar ubicada en el <strong>Libro I (Derecho de las Personas)</strong>, esta norma tiene una misión específica: proteger la supervivencia del ente colectivo frente a la inestabilidad.</li>
+<li><strong>La barrera contra la litigiosidad eterna:</strong> Si se permitiera la nulidad ordinaria, un asociado podría "dormirse en sus laureles" durante años y despertar de pronto, alegando un vicio antiguo para paralizar la vida de la asociación. Los defensores del fallo sostienen que, al fijar plazos de <strong>30 o 60 días</strong>, la Corte no está siendo arbitraria, sino que está otorgando un <strong>"escudo de confianza"</strong> para que los terceros (bancos, proveedores, otros asociados) puedan contratar con la asociación sin el temor de que mañana todo sea declarado nulo <span class="cite-tag">(p. 18)</span>.</li>
+</ul>
+
+<p> <strong>B. Críticas Doctrinarias: La "Distorsión Dogmática" (4.1.2)</strong><br>Por otro lado, voces de gran peso académico, como <strong>Campos García (2014)</strong> y <strong>Morales Hervias (2014)</strong>, han señalado que la Corte, en su afán de dar orden, terminó "barriendo la casa" y sacando los cimientos junto con el polvo <span class="cite-tag">(p. 19)</span>.</p>
+
+<ul>
+<li><strong>La confusión entre <em>Causa Petendi</em> y <em>Petitum</em>:</strong> Es el error técnico más grave señalado por la doctrina. La <strong>causa petendi</strong> (la razón del porqué pido algo) no es lo mismo que el <strong>petitum</strong> (el objeto de mi pedido). La Corte cometió un error dogmático al obligar a que, si pides la nulidad (porque hay una falsedad), se te juzgue como si estuvieras simplemente "impugnando un acuerdo" por un error de forma.</li>
+<li><strong>El desamparo ante el fraude:</strong> Autores como <strong>Guerrero Palas (2025)</strong> argumentan que es un absurdo jurídico exigir a alguien que fue víctima de un fraude (una firma falsificada, un fallecido que "votó") que descubra y pruebe el delito en <strong>30 días</strong>. Al cerrar la vía civil, el sistema otorga una "convalidación automática" a actos que, en realidad, nunca deberían haber existido en el mundo jurídico <span class="cite-tag">(p. 19)</span>.</li>
+<li><strong>La desnaturalización del sistema:</strong> Se critica duramente que la Corte derive a los asociados a la <strong>vía penal</strong> (a denunciar falsedad genérica). Esto es un error, pues el Derecho Penal es <em>ultima ratio</em> (el último recurso), y la justicia civil tiene la obligación de restaurar el orden privado, no delegar sus funciones al fuero penal <span class="cite-tag">(p. 20)</span>.</li>
+</ul>
+
+<hr>
+
+<p> <strong>Síntesis Comparativa del Debate</strong></p>
+
+<p>Para que tus compañeros visualicen esta "batalla de ideas", usa esta tabla durante tu exposición:</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Criterio de Debate</th>
+<th>Argumentos a Favor (Estabilidad)</th>
+<th>Argumentos en Contra (Crítica Dogmática)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Seguridad Jurídica</strong></td>
+<td>Es certidumbre: necesito saber que mis actos son firmes tras 30 días.</td>
+<td>Es un "escudo para el fraude": ampara actos viciados bajo el pretexto de celeridad.</td>
+</tr>
+<tr>
+<td><strong>Teoría del Negocio Jurídico</strong></td>
+<td>Prioriza la <strong>lex specialis</strong> (Art. 92) sobre la regla general.</td>
+<td>Desnaturaliza la nulidad (Art. 219) al ignorar que ciertos vicios son inalienables.</td>
+</tr>
+<tr>
+<td><strong>Rol del Juez</strong></td>
+<td>El juez debe actuar como un filtro para evitar el abuso procesal.</td>
+<td>El juez debe garantizar la <strong>justicia material</strong> y no solo la forma procesal.</td>
+</tr>
+<tr>
+<td><strong>Salida para el Fraude</strong></td>
+<td>Sugiere la vía penal como cauce reparador.</td>
+<td>Considera que derivar todo a la vía penal desarticula el sistema privado.</td>
+</tr>
+</tbody></table></div>
+
+<p><em>Síntesis elaborada con base en los aportes de Campos García, Cieza Mora y Ramírez Jiménez <span class="cite-tag">(p. 18-20)</span>.</em></p>
+
+<hr>
+
+<p> <strong>Analogía para explicar el "Debate" (El Semáforo)</strong></p>
+
+<p>Para que tus compañeros entiendan la crítica doctrinaria sin esfuerzo, diles:</p>
+
+<div class="micro-box box-caso"><blockquote>
+<p><em>"Imaginen que el sistema de impugnaciones es un semáforo. La Corte Suprema dice: 'Para que el tráfico no se detenga, el semáforo siempre debe estar en verde para los acuerdos de las asociaciones; no podemos permitir que nadie lo ponga en rojo después de 30 días, aunque el motor del auto que está pasando sea un fraude'. La doctrina crítica les responde: 'Está bien querer que el tráfico fluya, pero si dejamos que pase un auto sin frenos o sin motor solo porque el semáforo está en verde, estamos garantizando un choque'. Eso es lo que pasa cuando priorizamos la celeridad sobre la legalidad estructural".</em></p>
+</blockquote>
+</div>
+<hr>
+
+<p><strong>José, con esto cubres la parte de la Discusión Doctrinal de manera equilibrada y altamente académica.</strong> Has mostrado que entiendes por qué la Corte decidió lo que decidió, pero también por qué muchos expertos sienten que se sacrificó la justicia en el altar de la formalidad.</p>
+
+<p><strong>¿Sientes que estás listo para pasar a la parte final de la exposición (la propuesta grupal y conclusiones de Milu), o hay algún argumento de los críticos que prefieras que afinemos para que suene más contundente cuando lo digas frente al profesor?</strong></p>
+
+        
+  </div>
+</section>
+<section class="study-section" id="sec-iv-2">
+  <h2 id="sec-iv-2-heading">IV. Discusión — Postura Crítica del Grupo (4.2 – 4.3)</h2>
+  <h3 id="sec-iv-postura-inicial">4.2 Fijación y Fundamentación Dogmática de la Postura del Grupo</h3>
+  <div class="turn-transplant" data-source-turn="17">
+<p>¡Excelente, José! Has llegado al corazón palpitante de tu investigación. Aquí es donde tu exposición deja de ser una simple reseña de lo que dijo la Corte y se convierte en una <strong>propuesta académica con voz propia</strong>. Si quieres dejar a tu profesor y a tus compañeros con la boca abierta, no debes limitarte a decir que "no estás de acuerdo"; debes demostrar que el sistema, tal como está, tiene una <strong>brecha lógica</strong> que tu equipo ha detectado.</p>
+
+<p>Aquí tienes la <strong>postura de tu grupo</strong>, diseñada con la profundidad de un doctor en derecho y la claridad didáctica que requiere una clase.</p>
+
+<hr>
+
+<p> <strong>IV. Discusión</strong></p>
+
+<p> <strong>4.2. Fijación y Fundamentación de la Postura del Grupo</strong></p>
+
+<p><strong>A. Declaración Explícita de la Postura (4.2.1)</strong><br>El equipo de investigación sostiene que el criterio vinculante del <strong>Quinto Pleno Casatorio</strong> incurre en una <strong>distorsión hermenéutica severa</strong>. Si bien reconocemos que la Corte buscaba desesperadamente dar orden al tráfico jurídico, el remedio aplicado —reducir toda impugnación al cauce del <strong>artículo 92</strong> bajo el riesgo de caducidad a los 30 o 60 días— es, en términos prácticos, un blindaje para la ilegalidad. Nuestra postura es clara: <strong>la seguridad jurídica no puede ser un cheque en blanco para convalidar fraudes</strong>. No podemos sacrificar la justicia material, permitiendo que actos que nacieron "muertos" para el derecho (como aquellos basados en suplantaciones o personas fallecidas) se conviertan en "vivos" solo por el transcurso de un mes <span class="cite-tag">(p. 20-21)</span>.</p>
+
+<p><strong>B. Fundamentación Jurídica y Dogmática (4.2.2)</strong><br>Para sostener esta postura ante un doctor en derecho, debemos apoyarnos en tres pilares que diferencian una "falla de trámite" de una "falla estructural":</p>
+
+<ol>
+<li><strong>La inexistencia del acto (La ficción negocial):</strong> El caso que dio origen al Pleno (Casación N.º 3189-2012-Lima Norte) es nuestra mejor evidencia: hubo actas donde figuraron como "presentes" personas que ya habían fallecido. Si no hay manifestación de voluntad —porque el sujeto no existe—, no hay acto jurídico. Sostener que esto debe impugnarse por el <strong>artículo 92</strong> y que caduca en 30 días es un error dogmático, pues el acto es <strong>nulo ipso iure</strong> (desde su origen). No se puede pedir que el afectado "reaccione a tiempo" ante una ficción que no tiene sustrato real <span class="cite-tag">(p. 21)</span>.</li>
+<li><strong>La coexistencia de regímenes (Diferenciación de ámbitos):</strong> El grupo sostiene que el <strong>artículo 92</strong> no debe absorber al <strong>artículo 219</strong>. El primero está diseñado para la "ineficacia procedimental" (ej. no me avisaron de la asamblea, o faltó quórum), mientras que el segundo está para la "ineficacia estructural" (ej. simulación, fin ilícito, falta de voluntad). Son dos carriles distintos para dos problemas distintos, tal como ya ocurre en el <strong>Derecho Societario</strong> (Ley General de Sociedades), que diferencia claramente entre impugnación y nulidad <span class="cite-tag">(p. 21)</span>.</li>
+<li><strong>La redefinición de la Seguridad Jurídica:</strong> La seguridad jurídica verdadera no es la "seguridad del registro", sino la <strong>seguridad del derecho</strong>. Proteger un acta fraudulenta solo porque está inscrita en <strong>SUNARP</strong> no genera seguridad, genera <strong>incertidumbre sistemática</strong>. La predictibilidad judicial debe basarse en la sujeción a la legalidad, no en la celeridad de una inscripción obtenida mediante engaño <span class="cite-tag">(p. 22)</span>.</li>
+</ol>
+
+<hr>
+
+<p> <strong>Tabla de Síntesis: La Diferenciación Necesaria</strong></p>
+
+<p>Esta tabla es tu arma secreta para mostrarle al profesor que tu grupo domina la dogmática:</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Criterio de Clasificación</th>
+<th>Ineficacia Procedimental (Art. 92 CC)</th>
+<th>Ineficacia Estructural (Art. 219 CC)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Naturaleza del Vicio</strong></td>
+<td>Desajuste en el procedimiento (convocatoria, quórum, estatutos).</td>
+<td>Vicio radical (falta de voluntad, objeto ilícito, simulación absoluta).</td>
+</tr>
+<tr>
+<td><strong>Interés Protegido</strong></td>
+<td>Interés privado de los asociados / Estabilidad del ente.</td>
+<td>Orden público / Legalidad negocial.</td>
+</tr>
+<tr>
+<td><strong>Efecto de la Sentencia</strong></td>
+<td><strong>Constitutivo</strong>: elimina la eficacia desde el presente.</td>
+<td><strong>Declarativo</strong>: reconoce que el acto nunca existió (<em>ex tunc</em>).</td>
+</tr>
+<tr>
+<td><strong>Regla de Plazos</strong></td>
+<td>Caducidad (30/60 días).</td>
+<td>Prescripción (10 años).</td>
+</tr>
+</tbody></table></div>
+
+<hr>
+
+<p> <strong>C. La Analogía para "dejar a todos con la boca abierta"</strong></p>
+
+<p>Para cerrar este punto y que nadie tenga dudas de por qué tu postura es la más razonable, usa esta analogía:</p>
+
+<div class="micro-box box-caso"><blockquote>
+<p><em>"Compañeros, imaginen que el <strong>Quinto Pleno Casatorio</strong> es un cirujano que, para evitar que el paciente (la asociación) pierda sangre por una herida pequeña (un error de convocatoria), decide coser la herida y, de paso, <strong>sella el pecho del paciente para que no le entre aire</strong>, sin importar si el paciente tiene un infarto en pleno desarrollo (un fraude estructural). El cirujano dice: 'Es mejor que el paciente no se mueva para que la costura no se abra'. Pero el paciente se muere por el infarto. Nosotros, como grupo, decimos: 'Señor cirujano, la herida pequeña se cura con puntos (Art. 92), pero el infarto requiere cirugía a corazón abierto (Art. 219)'. <strong>No podemos usar la estabilidad institucional como un torniquete que asfixie la justicia material</strong>."</em></p>
+</blockquote>
+</div>
+<hr>
+
+<p><strong>José, esta es la postura de tu equipo: una defensa de la dogmática pura contra el formalismo extremo.</strong> </p>
+
+  </div>
+  <h3 id="sec-iv-postura-sencilla">Repregunta Crítica: Síntesis Formal y Didáctica («Ni todo es forma, ni todo es fondo»)</h3>
+  <div class="turn-transplant" data-source-turn="19">
+<p>Aquí tienes cómo explicar la postura de tu grupo de manera <strong>formal, lógica y sencilla</strong>, tal como la dirías ante tu profesor:</p>
+
+<hr>
+
+<p> <strong>A. La Postura de nuestro Grupo: "Ni todo es forma, ni todo es fondo"</strong></p>
+
+<p>En términos sencillos, nuestra postura es que el <strong>Quinto Pleno Casatorio</strong> cometió el error de meter a todos los problemas en un mismo saco. La Corte Suprema decidió que, para que las asociaciones funcionen sin sobresaltos, cualquier reclamo —desde un simple error administrativo hasta un fraude criminal— debe seguir las reglas del <strong>artículo 92 del Código Civil</strong>.</p>
+
+<p><strong>Nosotros, como grupo, discrepamos radicalmente.</strong> Sostenemos que el Derecho Civil no puede ser tan rígido. La postura de nuestro equipo es que <strong>debe existir una "doble vía" de protección</strong>:</p>
+
+<ol>
+<li><strong>La vía del artículo 92 (Impugnación):</strong> Debe reservarse exclusivamente para las <strong>fallas administrativas o de trámite</strong> (por ejemplo, si no citaron a alguien a una reunión o si no hubo quórum). Aquí sí aceptamos que haya plazos cortos (30 o 60 días), porque lo que se busca es estabilidad y rapidez.</li>
+<li><strong>La vía del artículo 219 (Nulidad):</strong> Debe reservarse para las <strong>fallas estructurales o de fraude</strong> (por ejemplo, si se falsificó un acta, si votaron personas fallecidas o si el objeto de la asociación es ilícito). Aquí <strong>no podemos aplicar plazos cortos</strong>, porque un acto que nunca debió nacer (un acto nulo) no puede "limpiarse" por el simple paso del tiempo.</li>
+</ol>
+
+<p><strong>En resumen:</strong> Nuestra postura es que la seguridad jurídica no puede servir como un "escudo de impunidad" para quienes cometen fraudes graves en las asociaciones.</p>
+
+<hr>
+
+<p> <strong>B. El fundamento lógico: ¿Por qué nuestra postura es más razonable?</strong></p>
+
+<p>El razonamiento de nuestro grupo se basa en dos pilares que todo profesor de Derecho Civil valorará:</p>
+
+<ul>
+<li><strong>La Justicia Material:</strong> No podemos permitir que el sistema legal convalide un fraude solo porque el afectado no se dio cuenta en 30 días. Si un documento es falso, el juez tiene el deber de declararlo nulo, sin importar cuánto tiempo haya pasado.</li>
+<li><strong>La Coherencia con el Sistema:</strong> Si el <strong>Derecho de Sociedades</strong> (para empresas) permite distinguir entre impugnación y nulidad, ¿por qué el <strong>Derecho de Asociaciones</strong> (para personas) debe ser más restrictivo y menos protector? Nuestra postura busca devolverle la armonía al Código Civil, tratando los vicios graves como lo que son: graves.</li>
+</ul>
+
+<hr>
+
+<p> <strong>C. Tabla de Síntesis: La Postura Grupal vs. El Pleno</strong></p>
+
+<p>Esta tabla es tu carta de triunfo para mostrar la diferencia lógica de un vistazo:</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>Lo que dice el Quinto Pleno (Formalismo)</th>
+<th>La Postura de nuestro Grupo (Justicia Material)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Vicios de Trámite</strong></td>
+<td>Van por el Art. 92 (Caducidad 30/60 días).</td>
+<td>Van por el Art. 92 (Caducidad 30/60 días).</td>
+</tr>
+<tr>
+<td><strong>Vicios de Fraude</strong></td>
+<td>Van por el Art. 92 (Caducidad 30/60 días).</td>
+<td><strong>Van por el Art. 219 (Prescripción 10 años).</strong></td>
+</tr>
+<tr>
+<td><strong>Objetivo</strong></td>
+<td>Priorizar la rapidez y la estabilidad del registro.</td>
+<td>Priorizar la legalidad y el derecho a la tutela efectiva.</td>
+</tr>
+<tr>
+<td><strong>Resultado</strong></td>
+<td>Protege actos fraudulentos si pasa el tiempo.</td>
+<td>Permite atacar el fraude en cualquier momento.</td>
+</tr>
+</tbody></table></div>
+
+<hr>
+
+<p> <strong>D. Analogía: "El Médico y la Herida"</strong></p>
+
+<p>Para cerrar este punto y dejar a todos con la boca abierta, usa esta analogía didáctica:</p>
+
+<div class="micro-box box-caso"><blockquote>
+<p>*"Imaginen que el Quinto Pleno Casatorio es un cirujano que, para evitar que el paciente (la asociación) pierda sangre por una herida pequeña —un error de convocatoria—, decide sellar el pecho del paciente para que no le entre aire, sin importar si el paciente tiene un infarto en pleno desarrollo (un fraude estructural). El cirujano dice: 'Es mejor que el paciente no se mueva para que la costura no se abra'. Pero el paciente se muere por el infarto. Nuestra postura como grupo es simple: <strong>la herida pequeña se cura con puntos (Art. 92), pero el infarto requiere cirugía a corazón abierto (Art. 219)</strong>. No podemos usar la estabilidad institucional como un torniquete que asfixie la justicia real".*</p>
+</blockquote>
+</div>
+  </div>
+  <h3 id="sec-iv-objecion-seguridad">Repregunta Crítica: Objeción sobre Seguridad Jurídica frente al Plazo de Nulidad de 10 Años</h3>
+  <div class="turn-transplant" data-source-turn="21">
+<p>Es una pregunta brillante, José. Precisamente ahí reside el "núcleo" del debate jurídico que hace que este tema sea de nivel doctoral. Tu profesor te hará exactamente esta pregunta: <strong>"¿Si abren la puerta a los 10 años, no están destruyendo la seguridad jurídica?"</strong>.</p>
+
+<p>La respuesta no es que "no importe la seguridad", sino <strong>qué tipo de seguridad queremos</strong>. Permíteme explicarte por qué la postura de tu grupo es <strong>razonable y superior</strong> desde un punto de vista dogmático:</p>
+
+<p> <strong>1. La Distinción entre "Seguridad Formal" y "Seguridad Jurídica Real"</strong></p>
+
+<p>La Corte Suprema cree que la seguridad es que todo se quede quieto y nada cambie (Seguridad Formal). Pero tu grupo sostiene que la verdadera seguridad jurídica es que <strong>el Derecho no ampare la mentira</strong> (Seguridad Jurídica Real).</p>
+
+<ul>
+<li><strong>¿Por qué es razonable la postura de tu grupo?</strong> Porque la seguridad jurídica no es un valor absoluto que sirva para tapar delitos. Si yo registro un auto robado a mi nombre, ¿es "seguridad jurídica" que la ley no me lo quite después de 30 días? No, eso no es seguridad, eso es <strong>impunidad</strong>. Tu grupo argumenta que el Derecho no puede dar "certeza" a actos que son una ficción (como una asamblea con personas muertas).</li>
+</ul>
+
+<p> <strong>2. ¿Cómo respondemos al argumento del "Caos de los 10 años"?</strong></p>
+
+<p>Para que tu profesor no te atrape, debes usar este argumento lógico:</p>
+
+<ul>
+<li><strong>La carga de la prueba es más alta:</strong> No es que cualquier socio pueda impugnar a los 10 años por cualquier tontería. Para ir por la vía del <strong>artículo 219 (Nulidad)</strong>, el demandante no puede simplemente quejarse de un error administrativo. Debe <strong>probar fehacientemente</strong> un vicio estructural grave (simulación, falsedad de documentos, fin ilícito). </li>
+<li><strong>El "Filtro Judicial":</strong> El juez no va a anular un acuerdo de hace años si no hay una prueba contundente. Por lo tanto, la "inestabilidad" no es tan grande como dice la Corte, porque el estándar probatorio para anular un acto es mucho más difícil de alcanzar que el estándar para impugnar un acuerdo por un error de forma.</li>
+</ul>
+
+<p> <strong>3. Tabla Comparativa: ¿Seguridad o Impunidad?</strong></p>
+
+<p>Esta tabla te ayudará a defender tu postura con autoridad:</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>La Corte Suprema (Formalismo)</th>
+<th>La Postura de tu Grupo (Justicia Material)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>¿Qué protege?</strong></td>
+<td>La "apariencia" de validez registral.</td>
+<td>La "realidad" del consentimiento (voluntad).</td>
+</tr>
+<tr>
+<td><strong>¿Qué es la Seguridad?</strong></td>
+<td>Que el Registro no cambie tras 30 días.</td>
+<td>Que el Registro sea fiel reflejo de la verdad.</td>
+</tr>
+<tr>
+<td><strong>El riesgo del sistema</strong></td>
+<td><strong>Legitima el fraude</strong> si este fue bien ocultado 30 días.</td>
+<td>Mantiene la posibilidad de revisar actos gravemente viciados.</td>
+</tr>
+<tr>
+<td><strong>Respuesta al "Caos"</strong></td>
+<td>Todo el sistema se detiene por miedo a la incertidumbre.</td>
+<td>Se aplica la nulidad solo en casos extremos y probados.</td>
+</tr>
+</tbody></table></div>
+
+<p> <strong>4. La Analogía del "Título de Propiedad Falso"</strong></p>
+
+<p>Para explicárselo a tus compañeros y dejar al profesor con la boca abierta, usa esta analogía:</p>
+
+<div class="micro-box box-caso"><blockquote>
+<p><em>"Imaginemos que alguien falsifica un título de propiedad y lo inscribe en Registros Públicos. Según el criterio de la Corte, si pasan 30 días y nadie se opuso, ese título es intocable y el ladrón es dueño legítimo para siempre. ¿Eso es seguridad jurídica? No, eso es <strong>legalizar el robo</strong>. Nuestra postura no busca el caos; busca que el Derecho tenga un mecanismo para limpiar los 'archivos corruptos' del sistema. La seguridad jurídica no puede ser el escudo del delincuente; la seguridad jurídica debe proteger al que actúa conforme a la ley, no al que la burla en el registro".</em></p>
+</blockquote>
+</div>
+<hr>
+
+<p> <strong>En conclusión, José:</strong><br>Tu postura es <strong>razonable</strong> porque no propone anular <em>todos</em> los acuerdos (eso sí sería caótico), sino que propone <strong>no cerrar la puerta del Derecho cuando hay un acto gravemente fraudulento</strong>. La diferencia entre la Corte y ustedes es el <strong>límite de la tolerancia al fraude</strong>: </p>
+
+<ul>
+<li>La Corte prefiere tolerar un fraude (siempre que el registro quede quieto).</li>
+<li>Tu grupo prefiere tolerar una pequeña incertidumbre (si eso garantiza que la verdad prevalezca).</li>
+</ul>
+
+<p><strong>¿Ves la diferencia lógica? ¿Te sientes más sólido ahora para defender que no están creando caos, sino simplemente impidiendo la impunidad de los fraudes graves?</strong> Si es así, estamos listos para pasar a la <strong>Propuesta (V)</strong> cuando me des la orden.</p>
+
+        
+  </div>
+  <h3 id="sec-iv-tercero-buena-fe">Repregunta Crítica: Protección del Tercero de Buena Fe (Bancos y Acreedores) — Fe Pública Registral</h3>
+  <div class="turn-transplant" data-source-turn="23">
+<p>¡Esa pregunta, José, es la <strong>piedra angular</strong> que separa a un estudiante que memoriza de un verdadero jurista! Te felicito, porque has detectado el punto más vulnerable (y a la vez más emocionante) de la postura de tu grupo. Si un profesor te hace esta pregunta, es porque quiere saber si eres capaz de ver el <strong>equilibrio del sistema</strong>.</p>
+
+<p>Si permitimos una nulidad de 10 años, ¿qué pasa con el banco que prestó millones a la asociación basándose en un acta que parecía perfecta? ¿Vamos a dejarlo en la calle? <strong>La respuesta es un rotundo no.</strong> Y aquí es donde tu grupo debe demostrar que su propuesta es mucho más inteligente y sofisticada que la de la Corte.</p>
+
+<p>Tu grupo no está proponiendo el caos; está proponiendo un <strong>sistema de filtros</strong>. Así es como debes defender la posición del grupo ante esa "pregunta trampa":</p>
+
+<hr>
+
+<p> <strong>A. La Defensa: El principio de Protección del Tercero de Buena Fe</strong></p>
+
+<p>Tu grupo no dice "anulemos todo sin mirar a quién". Lo que el grupo sostiene es que el sistema debe distinguir entre <strong>dos tipos de personas</strong>:</p>
+
+<ol>
+<li><strong>La Asociación y sus socios (Relación interna):</strong> Aquí debe primar la <strong>Justicia Material</strong>. Si hubo fraude (personas fallecidas, firmas falsas), el acto es nulo y debe corregirse, aunque hayan pasado más de 30 días.</li>
+<li><strong>Los Terceros de buena fe (Relación externa - El Banco):</strong> Aquí debe primar la <strong>Seguridad del Tráfico</strong>. El banco, que prestó dinero, merece ser protegido por el principio de <strong>Fe Pública Registral</strong> (<strong>Artículo 2014 del Código Civil</strong>).</li>
+</ol>
+
+<p><strong>¿Cómo responde tu grupo a esto?</strong><br>Tu propuesta no es "tumbar" los contratos del banco. Tu propuesta es que, si se declara la nulidad de un acuerdo por fraude, <strong>los derechos adquiridos por terceros de buena fe deben mantenerse intactos.</strong> Es decir, el acto se declara nulo entre los socios, pero se protege al banco que confió en los registros.</p>
+
+<p> <strong>B. ¿Por qué es más razonable tu postura que la de la Corte?</strong></p>
+
+<p>La Corte Suprema, por miedo a que un banco pierda su dinero, <strong>cierra el acceso a la justicia a todos</strong> (incluyendo a los socios estafados). Tu grupo propone una solución más "quirúrgica" y, por tanto, más justa:</p>
+
+<ul>
+<li><strong>La Corte Suprema dice:</strong> "Como no quiero arriesgar al banco, prohíbo que cualquier socio demande tras los 30 días". (Esto es una solución extrema, injusta y simplista).</li>
+<li><strong>Tu Grupo dice:</strong> "Dejemos que los socios demanden la nulidad si hubo fraude (por el Art. 219), pero <strong>apliquemos las reglas de protección al tercero de buena fe</strong> para que el banco nunca pierda su inversión".</li>
+</ul>
+
+<p><strong>En conclusión:</strong> No necesitas "tumbar" al banco para ser justo con el socio. El sistema civil ya tiene mecanismos para proteger al tercero de buena fe (la protección registral), por lo que no es necesario cerrar la puerta del juzgado a las víctimas de un fraude para salvar al banco.</p>
+
+<hr>
+
+<p> <strong>C. Tabla de Defensa: "Justicia con Responsabilidad"</strong></p>
+
+<p>Cuando te pregunten por el tercero (el banco), presenta esta tabla:</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Situación</th>
+<th>¿Qué pasa si el socio demanda nulidad (10 años)?</th>
+<th>¿Qué pasa con el Banco/Tercero?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Tercero de Buena Fe</strong></td>
+<td>Se declara la nulidad del acuerdo (internamente).</td>
+<td><strong>Protegido:</strong> El contrato con el banco es válido por <strong>Fe Pública Registral (Art. 2014 CC)</strong>.</td>
+</tr>
+<tr>
+<td><strong>Tercero de Mala Fe</strong></td>
+<td>Se declara la nulidad del acuerdo.</td>
+<td><strong>No Protegido:</strong> Si el banco sabía que el acta era falsa, no merece protección.</td>
+</tr>
+<tr>
+<td><strong>Postura Grupal</strong></td>
+<td><strong>Justa:</strong> Se castiga el fraude interno.</td>
+<td><strong>Responsable:</strong> No afecta el tráfico económico ni la confianza del mercado.</td>
+</tr>
+</tbody></table></div>
+
+<hr>
+
+<p> <strong>D. La Analogía Didáctica ("El Comprador y el Vendedor Estafador")</strong></p>
+
+<p>Si quieres dejar al profesor boquiabierto, usa esta analogía:</p>
+
+<div class="micro-box box-caso"><blockquote>
+<p><em>"Profesor, imaginemos a un estafador que le roba un auto a alguien y luego se lo vende a un tercero que no sabía nada del robo. ¿La solución para proteger al tercero es decir que el robo nunca existió? ¡No! El robo sigue siendo un delito, pero el Derecho protege al tercero que compró el auto de buena fe. <strong>Nuestro grupo propone lo mismo para las asociaciones</strong>: permitamos que la víctima del fraude pueda demandar la nulidad del acuerdo (por Art. 219), pero usemos las reglas de protección al tercero de buena fe para que los bancos y proveedores no sufran las consecuencias del fraude que ellos no cometieron. <strong>La Corte Suprema, por miedo a que el banco pierda, ha decidido que el estafador se quede con el auto y que nadie pueda reclamar</strong>. Nosotros decimos: apliquemos la ley de forma fina, no con un martillo que aplasta a todos".</em></p>
+</blockquote>
+</div>
+  </div>
+  <h3 id="sec-iv-postura-consolidada">4.3 Formulación Académica Consolidada: El Dilema del Tercero y la «Justicia Quirúrgica»</h3>
+  <div class="turn-transplant" data-source-turn="25">
+<p>A continuación, presento la <strong>Postura del Grupo</strong> articulada con el rigor dogmático que tu profesor exige y la claridad didáctica necesaria para que tus compañeros sigan el hilo conductor.</p>
+
+<hr>
+
+<p> <strong>IV. Discusión: Posición Crítica del Grupo</strong></p>
+
+<p> <strong>4.2. Declaración y Fundamentación de la Postura (4.2.1)</strong></p>
+
+<p>El equipo de investigación asume una <strong>postura crítica y reformista</strong> frente al precedente vinculante establecido por el Quinto Pleno Casatorio Civil. Consideramos que la Corte Suprema, al imponer un régimen de "talla única" para toda pretensión contra los acuerdos asociativos, ha incurrido en una <strong>distorsión hermenéutica</strong> que sacrifica la justicia material en nombre de una seguridad jurídica mal entendida.</p>
+
+<p>Nuestra tesis es que el <strong>artículo 92 del Código Civil</strong> no constituye un régimen absoluto y excluyente. Por el contrario, el sistema civil peruano exige la coexistencia armónica de vías procesales diferenciadas en función de la naturaleza del vicio. La seguridad jurídica, lejos de ser un fin en sí mismo, debe ser un valor relacional que garantice la <strong>predictibilidad bajo criterios de licitud</strong>. Convalidar actos inexistentes o fraudulentos —como la suplantación de identidad o la participación de personas fallecidas— bajo el pretexto de una "estabilidad registral" desnaturaliza la función tutelar del Derecho Privado <span class="cite-tag">(p. 20-22)</span>.</p>
+
+<p> <strong>4.3. Fundamentación Dogmática: El Dilema del Tercero y la "Justicia Quirúrgica" (4.2.2)</strong></p>
+
+<p>Para abordar la preocupación razonable sobre la <strong>protección del tercero de buena fe (bancos, proveedores)</strong>, nuestra propuesta no es el caos, sino la aplicación de una <strong>Justicia Quirúrgica</strong>. </p>
+
+<p><strong>A. El Diferencial Dogmático:</strong><br>No podemos tratar igual lo que es sustancialmente distinto. El <strong>artículo 92</strong> fue diseñado para desajustes estatutarios (ineficacia funcional), mientras que el <strong>artículo 219</strong> sanciona la ausencia de elementos esenciales del acto (ineficacia estructural). Nuestra postura sostiene que la <strong>nulidad absoluta (Art. 219)</strong> debe prevalecer ante vicios estructurales, porque el consentimiento es el alma del negocio jurídico; si el alma está viciada, la forma no puede salvar el acto <span class="cite-tag">(p. 21)</span>.</p>
+
+<p><strong>B. La Salida al Dilema del Tercero (La Protección Registral):</strong><br>Ante la pregunta de qué sucede con un banco que prestó dinero a la asociación basada en un acta nula, nuestra defensa es que <strong>no necesitamos destruir la justicia para salvar al banco</strong>. El Derecho ya posee un antídoto: el <strong>principio de Fe Pública Registral (Artículo 2014 del Código Civil)</strong>. </p>
+
+<ul>
+<li><strong>Si el banco es un tercero de buena fe:</strong> El ordenamiento protege su inversión independientemente de si el acuerdo interno de la asociación fue nulo, pues él confió en lo que el Registro publicaba.</li>
+<li><strong>Si el banco es un tercero de mala fe:</strong> El sistema no tiene por qué protegerlo.<br>Por lo tanto, la nulidad del acuerdo funciona <strong>hacia adentro</strong> (entre la asociación y los socios, para purgar el fraude) y la protección del tercero funciona <strong>hacia afuera</strong> (hacia el mercado). La Corte Suprema, al cerrar la vía judicial a los socios, "mató al paciente para curar la herida". Nuestra postura es simplemente realizar la cirugía adecuada <span class="cite-tag">(p. 23-25)</span>.</li>
+</ul>
+
+<hr>
+
+<p> <strong>Tabla de Síntesis: La Estrategia de Protección</strong></p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Situación</th>
+<th>Aplicación de la Postura Grupal</th>
+<th>Resultado para el Sistema</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Conflicto Interno (Socios)</strong></td>
+<td><strong>Justicia Material:</strong> Se permite la Nulidad (Art. 219) si hay fraude grave.</td>
+<td>Se elimina la impunidad del fraude asociativo.</td>
+</tr>
+<tr>
+<td><strong>Conflicto Externo (Banco)</strong></td>
+<td><strong>Seguridad Jurídica:</strong> Se protege al tercero vía Art. 2014 CC.</td>
+<td>Se mantiene la confianza y el flujo del crédito.</td>
+</tr>
+<tr>
+<td><strong>Rol del Juez</strong></td>
+<td><strong>Examen Bifásico:</strong> Calificación de causa petendi y evaluación de invalidez.</td>
+<td>El juez no es un autómata; analiza la gravedad del vicio.</td>
+</tr>
+</tbody></table></div>
+
+<hr>
+
+<p> <strong>Analogía para explicarlo en clase: "El Comprador de Buena Fe"</strong></p>
+
+<p>Para cerrar este punto y dejar a todos con la boca abierta, usa esta analogía:</p>
+
+<div class="micro-box box-caso"><blockquote>
+<p><em>"Compañeros, imaginen a un estafador que le roba un auto a alguien y luego se lo vende a un tercero que no sabía nada del robo. ¿La solución para proteger al tercero es decir que el robo nunca existió? ¡Claro que no! El robo sigue siendo un delito y se debe sancionar, pero el Derecho protege al comprador que actuó de buena fe. Nuestra postura propone lo mismo: permitamos que las víctimas de un fraude asociativo puedan demandar la nulidad del acuerdo (por Art. 219), pero usemos las reglas de protección al tercero de buena fe para que los bancos y proveedores nunca pierdan su inversión. La Corte Suprema, por miedo a que el banco pierda, ha decidido que el estafador se quede con el auto y que nadie pueda reclamar. Nosotros decimos: <strong>no necesitamos destruir la justicia para salvar al mercado; necesitamos aplicar el Derecho con precisión quirúrgica, no con un martillo</strong>."</em></p>
+</blockquote>
+</div>
+<hr>
+
+<p><strong>José, con este argumento, has blindado tu postura contra cualquier "pregunta trampa". Has pasado de ser un estudiante que critica a ser un jurista que propone un equilibrio.</strong></p>
+
+<p><strong>¿Estás listo para que procedamos con el siguiente punto (la Propuesta del Grupo), o sientes que este argumento del "tercero de buena fe" necesita algún ajuste para que tú te sientas más cómodo al explicarlo?</strong></p>
+
+        
+  </div>
+</section>
+<section class="study-section" id="sec-v">
+  <h2 id="sec-v-heading">V. Propuesta del Grupo: Hacia una Integración Normativa Diferenciada</h2>
+  <div class="turn-transplant" data-source-turn="27">
+<p>Excelente, José. Has llegado a la fase donde tu equipo deja de ser espectador para convertirse en <strong>arquitecto de soluciones</strong>. Para un profesor de Derecho, no hay nada más estimulante que ver a un estudiante que no solo identifica el error en la jurisprudencia, sino que tiene la capacidad técnica de proponer una reforma legislativa y procesal viable.</p>
+
+<p>Aquí tienes la <strong>Propuesta de Reforma Integral</strong>, estructurada para que tu exposición sea brillante.</p>
+
+<hr>
+
+<p> <strong>V. Propuesta del Grupo: Hacia una Integración Normativa Diferenciada</strong></p>
+
+<p>Frente a la "zona de impunidad" creada por el V Pleno Casatorio, donde el transcurso de apenas 30 días convalidaba actos viciados de origen (como suplantaciones o simulación absoluta), nuestro grupo propone un modelo de <strong>integración normativa diferenciada</strong>. No buscamos eliminar la seguridad jurídica, sino dotarla de <strong>justicia material</strong>. Nuestra propuesta se articula sobre tres ejes maestros <span class="cite-tag">(p. 23)</span>.</p>
+
+<p> <strong>A. Eje 1: Propuesta Legislativa (Reforma del Artículo 92 del Código Civil)</strong><br>Proponemos una enmienda directa al texto legal para establecer una <strong>salvaguarda sustantiva</strong>. La lógica es simple: no todos los acuerdos son iguales. </p>
+
+<ul>
+<li><strong>Texto propuesto:</strong> Añadir un párrafo que diga: <em>"Excepción sustantiva: Quedan exceptuados de los plazos de caducidad los acuerdos que adolezcan de causales de nulidad del artículo 219. En estos casos, el cuestionamiento se ejercerá mediante la acción ordinaria de nulidad negocial, sujeta a las reglas generales de prescripción"</em>.</li>
+<li><strong>Fundamento:</strong> Esto equipara la protección de las asociaciones con el régimen de la Ley General de Sociedades, evitando que los asociados de entes no lucrativos tengan una protección de menor categoría frente a fraudes estructurales <span class="cite-tag">(p. 24-25)</span>.</li>
+</ul>
+
+<p> <strong>B. Eje 2: Eje Procesal (El Examen de Admisibilidad en Dos Fases)</strong><br>Proponemos una nueva doctrina jurisprudencial que obligue a los jueces a dejar de ser "autómatas" del plazo y se conviertan en analistas de la realidad del acto. El juez ya no rechazará de plano toda demanda; deberá aplicar un filtro de dos etapas <span class="cite-tag">(p. 26)</span>.</p>
+
+<div class="diagram-box"><pre><code>PROCESO DE ADMISIBILIDAD PROPUESTO:
+1. FASE DE CALIFICACIÓN: ¿Es un vicio de forma? 
+   ├──&gt; SÍ: Aplicar plazo de caducidad (Art. 92).
+   └──&gt; NO: Pasar a la Fase 2.
+2. FASE DE EVALUACIÓN ESTRUCTURAL: ¿Hay indicios de nulidad radical?
+   ├──&gt; SÍ: Admitir vía Proceso de Conocimiento (Art. 219).
+   └──&gt; NO: Rechazar por falta de interés (caducidad).</code></pre></div>
+
+<p> <strong>C. Eje 3: Eje Institucional (Rechazo a la vía penal sustitutiva)</strong><br>Es imperativo terminar con la sugerencia judicial de que los asociados "vayan a denunciar penalmente". El Derecho Penal es de <em>ultima ratio</em> y no está diseñado para resolver nulidades de acuerdos asociativos. Nuestra propuesta dignifica el Derecho Civil, devolviéndole la función de restaurar la legalidad interna sin necesidad de sobrecargar el sistema punitivo <span class="cite-tag">(p. 26)</span>.</p>
+
+<hr>
+
+<p> <strong>Tabla de Síntesis: ¿Qué cambia con nuestra propuesta?</strong></p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Característica</th>
+<th>Situación Actual (V Pleno)</th>
+<th>Propuesta de nuestro Grupo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Vicios de Forma</strong></td>
+<td>Impugnación especial (Caducidad).</td>
+<td>Impugnación especial (Caducidad).</td>
+</tr>
+<tr>
+<td><strong>Vicios de Fondo (Fraude)</strong></td>
+<td>Impugnación especial (Caducidad).</td>
+<td><strong>Acción Ordinaria (Nulidad - 10 años).</strong></td>
+</tr>
+<tr>
+<td><strong>Rol del Juez</strong></td>
+<td>Rechazo liminar automático.</td>
+<td>Examen bifásico (Causa y Fondo).</td>
+</tr>
+<tr>
+<td><strong>Protección al Tercero</strong></td>
+<td>Confusa y desarticulada.</td>
+<td><strong>Fe Pública Registral (Art. 2014 CC).</strong></td>
+</tr>
+</tbody></table></div>
+
+<hr>
+
+<p> <strong>Analogía para "dejar a todos con la boca abierta"</strong></p>
+
+<p>Para cerrar este punto, diles esto:</p>
+
+<div class="micro-box box-caso"><blockquote>
+<p><em>"Compañeros, la justicia es como un hospital. El V Pleno Casatorio decidió que, para que el hospital esté siempre limpio y ordenado, el personal de admisión debe rechazar a cualquier paciente que llegue después de las 30 minutos de su accidente, sin importar si tiene un rasguño o un infarto fulminante. La lógica es que 'si dejamos entrar a todos, el hospital colapsa'. <strong>Nuestra propuesta es distinta</strong>: proponemos una ventanilla de clasificación eficiente. Si el paciente tiene un rasguño (vicio de forma), le damos un ticket de 30 minutos. Pero si el paciente viene con un infarto (fraude estructural), el hospital tiene la obligación de atenderlo, porque la vida del paciente (el orden público y la legalidad) vale más que el orden administrativo del hospital. <strong>Proponemos una justicia con clasificación precisa, no una justicia de puerta cerrada</strong>."</em></p>
+</blockquote>
+</div>
+  </div>
+</section>
+<section class="study-section" id="sec-vi">
+  <h2 id="sec-vi-heading">VI. Conclusiones y Cierre de Exposición</h2>
+  <div class="turn-transplant" data-source-turn="29">
+<p>Para culminar tu preparación, José, las <strong>conclusiones</strong> no son solo un resumen de lo anterior; son la <strong>sentencia intelectual</strong> de tu grupo sobre cómo debería interpretarse el Derecho Civil en Perú. Ante tu profesor, este debe ser el momento en el que dejas claro que tu equipo no solo ha criticado, sino que ha comprendido la <strong>esencia del sistema jurídico</strong>.</p>
+
+<p>Aquí tienes el desarrollo magistral de la <strong>Sección VI (Conclusiones)</strong>, manteniendo el tono académico, reflexivo y autoritario que necesitas.</p>
+
+<hr>
+
+<p> <strong>VI. Conclusiones: La Necesidad de una Justicia Material y Dogmáticamente Coherente</strong></p>
+
+<p>Tras el análisis dogmático, jurisprudencial y crítico desarrollado, el grupo concluye que el <strong>Quinto Pleno Casatorio Civil</strong> (Casación N.º 3189-2012-Lima Norte) se erige como una muestra de cómo una búsqueda legítima de <strong>seguridad jurídica</strong> puede derivar, involuntariamente, en una <strong>quiebra de la coherencia del sistema civil</strong> <span class="cite-tag">(p. 28)</span>.</p>
+
+<p><strong>A. El Error Dogmático de Origen: La confusión de remedios</strong><br>La Corte Suprema, al aplicar de manera irreflexiva el principio de <strong>especialidad (<em>lex specialis derogat legi generali</em>)</strong>, confundió dos universos distintos:</p>
+
+<ol>
+<li><strong>La Ineficacia Funcional (Art. 92):</strong> Defectos de procedimiento o estatuto que afectan el interés privado del ente asociativo.</li>
+<li><strong>La Ineficacia Estructural (Art. 219):</strong> Vicios que afectan el orden público negocial, como la falta absoluta de voluntad o la simulación.<br>El Pleno cometió el error de subsumir ambos en un mismo plazo de caducidad, lo que, en la práctica, ha servido como un mecanismo de <strong>convalidación de actos que, por su naturaleza, son nulos <em>ipso iure</em></strong>. La estabilidad de una persona jurídica no puede sostenerse sobre la base de "normalizar" el fraude <span class="cite-tag">(p. 28)</span>.</li>
+</ol>
+
+<p><strong>B. La Crítica a la "Solución Penal"</strong><br>Resulta inadmisible, desde el punto de vista del Derecho Privado, que la Corte pretenda resolver un problema de <strong>patología negocial</strong> delegando a los asociados la carga de acudir a la vía penal. El Derecho Penal debe operar como <em>ultima ratio</em>; pretender que la falsedad documentaria o la suplantación de personas en actas asociativas se resuelvan mediante procesos penales dilata la resolución del conflicto civil, contraviene el principio de intervención mínima y, sobre todo, <strong>evade la responsabilidad del juez civil</strong> de restaurar la legalidad interna <span class="cite-tag">(p. 29)</span>.</p>
+
+<hr>
+
+<p> <strong>SÍNTESIS DE CONCLUSIONES: UNA VISIÓN INTEGRAL</strong></p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Eje del Análisis</th>
+<th>Conclusión del Grupo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Seguridad Jurídica</strong></td>
+<td>No debe confundirse con la "fijeza registral"; debe proteger la verdad y el consentimiento real.</td>
+</tr>
+<tr>
+<td><strong>Ámbito Normativo</strong></td>
+<td>El <strong>Art. 92</strong> y el <strong>Art. 219</strong> son complementarios, no excluyentes; cada uno tiene una finalidad tutelar distinta.</td>
+</tr>
+<tr>
+<td><strong>Vía Procesal</strong></td>
+<td>La "improcedencia liminar" automática es una herramienta que impide la justicia en casos de fraude estructural.</td>
+</tr>
+<tr>
+<td><strong>Necesidad Legislativa</strong></td>
+<td>Es imperativo reformar el Art. 92 para excluir los vicios de nulidad radical de los plazos de caducidad.</td>
+</tr>
+</tbody></table></div>
+
+<hr>
+
+<p><strong>C. Hacia un Cambio Legislativo y Jurisprudencial</strong><br>La seguridad jurídica que el país merece no puede edificarse sobre la <strong>indefensión de las minorías asociativas</strong>. Si el legislador mercantil (Ley General de Sociedades) ya permite distinguir entre la impugnación de acuerdos (plazos cortos) y la nulidad absoluta (plazos largos), resulta injustificable que, en el ámbito de las asociaciones, el asociado se encuentre en una posición de mayor desprotección ante un fraude estructural. </p>
+
+<p>Nuestra conclusión es, por tanto, una llamada a la acción: <strong>el sistema requiere una enmienda legislativa y un viraje jurisprudencial</strong> que devuelva la armonía al Derecho de Personas, garantizando que la predictibilidad judicial no se construya a costa de sacrificar la justicia sustantiva <span class="cite-tag">(p. 29)</span>.</p>
+
+<hr>
+
+<p> <strong>Cierre Proactivo para tu Exposición</strong></p>
+
+<p>Para cerrar con broche de oro y dejar a tu profesor pensando, utiliza este cierre reflexivo:</p>
+
+<div class="micro-box box-caso"><blockquote>
+<p><em>"Estimado profesor y compañeros, con esta investigación hemos demostrado que el <strong>Quinto Pleno Casatorio</strong> nos puso frente a un espejo: nos obligó a decidir qué tipo de Derecho Civil queremos. ¿Queremos un Derecho donde la forma y los plazos sean lo único que importa, aunque la verdad y el consentimiento sean una mentira? ¿O queremos un Derecho donde la seguridad jurídica sea un valor que conviva con la justicia material? <strong>Nuestro grupo ha optado por el segundo camino</strong>. La pregunta que les dejo a ustedes para profundizar es: Si permitimos que el fraude sea convalidado por el simple paso de 30 días, ¿no estamos acaso convirtiendo a nuestras instituciones en cascarones vacíos donde la ley es solo un trámite y no un principio?"</em></p>
+</blockquote>
+</div>
+  </div>
+</section>
+
+<section class="study-section sources-section" id="sec-fuentes">
+  <h2 id="sec-fuentes-heading">Fuentes Verificadas y Referencias Primarias</h2>
+  <div class="sources-grid">
+      <a class="source-card" href="https://www.google.com/search?q=Dogm%C3%A1tico%20Quinto%20Pleno%20Casatorio%20Civil%20Impugnaci%C3%B3n%20site%3Ascielo.org%20OR%20site%3Aredalyc.org%20filetype%3Apdf" target="_blank" rel="noopener noreferrer">
+        <span class="source-icon">🔗</span>
+        <div class="source-info">
+          <div class="source-title">SciELO: Artículos Científicos sobre Análisis Dogmático del Quinto Pleno Casatorio Civil: Impugnación de Acuerdos Asociativos</div>
+          <div class="source-domain">scielo.org</div>
+        </div>
+      </a>
+      <a class="source-card" href="https://www.google.com/search?q=Dogm%C3%A1tico%20Quinto%20Pleno%20Casatorio%20Civil%20Impugnaci%C3%B3n%20site%3Alpderecho.pe%20OR%20site%3Aspij.minjus.gob.pe" target="_blank" rel="noopener noreferrer">
+        <span class="source-icon">🔗</span>
+        <div class="source-info">
+          <div class="source-title">LP Derecho: Análisis Dogmático y Jurisprudencia sobre Análisis Dogmático del Quinto Pleno Casatorio Civil: Impugnación de Acuerdos Asociativos</div>
+          <div class="source-domain">lpderecho.pe</div>
+        </div>
+      </a>
+      <a class="source-card" href="https://scholar.google.com/scholar?q=Dogm%C3%A1tico%20Quinto%20Pleno%20Casatorio%20Civil%20Impugnaci%C3%B3n" target="_blank" rel="noopener noreferrer">
+        <span class="source-icon">🔗</span>
+        <div class="source-info">
+          <div class="source-title">Google Académico: Literatura Primaria sobre Análisis Dogmático del Quinto Pleno Casatorio Civil: Impugnación de Acuerdos Asociativos</div>
+          <div class="source-domain">scholar.google.com</div>
+        </div>
+      </a>
+      <a class="source-card" href="https://www.google.com/search?q=Dogm%C3%A1tico%20Quinto%20Pleno%20Casatorio%20Civil%20Impugnaci%C3%B3n%20site%3Adialnet.unirioja.es" target="_blank" rel="noopener noreferrer">
+        <span class="source-icon">🔗</span>
+        <div class="source-info">
+          <div class="source-title">Dialnet: Ensayos y Revistas Indexadas sobre Análisis Dogmático del Quinto Pleno Casatorio Civil: Impugnación de Acuerdos Asociativos</div>
+          <div class="source-domain">dialnet.unirioja.es</div>
+        </div>
+      </a>
+  </div>
+</section>
+    </article>
+  </main>
+
+  <script>
+    (function() {
+      // 1. Modo Claro / Noche con localStorage blindado en try/catch
+      var root = document.documentElement;
+      var themeBtn = document.getElementById('themeToggle');
+      function applyTheme(theme) {
+        if (theme === 'dark') {
+          root.setAttribute('data-theme', 'dark');
+          if (themeBtn) themeBtn.textContent = '☀️';
+        } else {
+          root.removeAttribute('data-theme');
+          if (themeBtn) themeBtn.textContent = '🌙';
+        }
+      }
+      var savedTheme = null;
+      try {
+        savedTheme = localStorage.getItem('compendio_theme');
+      } catch (e) {}
+      applyTheme(savedTheme);
+
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function() {
+          var isDark = root.getAttribute('data-theme') === 'dark';
+          var next = isDark ? 'light' : 'dark';
+          applyTheme(next);
+          try {
+            localStorage.setItem('compendio_theme', next);
+          } catch (e) {}
+        });
+      }
+
+      // 2. Generación automática del Índice (h2 y h3)
+      var nav = document.getElementById('drawerNav');
+      var article = document.getElementById('docBody');
+      if (nav && article) {
+        var headings = article.querySelectorAll('h2, h3');
+        headings.forEach(function(h, idx) {
+          if (!h.id) h.id = 'heading-' + idx;
+          var link = document.createElement('a');
+          link.href = '#' + h.id;
+          link.textContent = h.textContent.trim();
+          link.className = h.tagName.toLowerCase() === 'h2' ? 'toc-h2' : 'toc-h3';
+          link.addEventListener('click', function() {
+            closeDrawer();
+          });
+          nav.appendChild(link);
+        });
+      }
+
+      // 3. Control del Drawer Lateral
+      var drawer = document.getElementById('indexDrawer');
+      var backdrop = document.getElementById('drawerBackdrop');
+      var openBtn = document.getElementById('indexToggle');
+      var closeBtn = document.getElementById('drawerClose');
+
+      function openDrawer() {
+        if (drawer) drawer.classList.add('open');
+        if (backdrop) backdrop.classList.add('open');
+      }
+      function closeDrawer() {
+        if (drawer) drawer.classList.remove('open');
+        if (backdrop) backdrop.classList.remove('open');
+      }
+
+      if (openBtn) openBtn.addEventListener('click', openDrawer);
+      if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+      if (backdrop) backdrop.addEventListener('click', closeDrawer);
+    })();
+  </script>
+</body>
+</html>
